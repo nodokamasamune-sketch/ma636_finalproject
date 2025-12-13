@@ -1,9 +1,13 @@
-import random
+'''
+SIER model of COVID spread
+'''
 
-import parameterFitting
-import social_units as su
-import matplotlib.pyplot as plt
+# general packages
+import random
 import numpy as np
+
+# project projects
+import social_units as su
 import covidConstants as cc
 
 
@@ -21,8 +25,7 @@ def model(indicies, singleExposureProb, maxInteractions):
         x = random.uniform(0, 1)
         status = 'S'
 
-        # if x < 0.01:
-        #    status = 'I'
+
         if k < starting_num_infected:
             status = 'I'
         susceptibility = random.uniform(0, 1)
@@ -41,7 +44,6 @@ def model(indicies, singleExposureProb, maxInteractions):
 
     arr_converted_int = indicies.astype(np.int32)
     result = [total_infected[i] for i in arr_converted_int]
-    #print(result)
     return result
 
 

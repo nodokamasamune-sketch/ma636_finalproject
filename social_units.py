@@ -1,11 +1,15 @@
-import random
+'''
+Classes for single person, population, and update SEIR.
+'''
 
+# general packages
+import random
 import numpy as np
 
-import interactions
+# project packages
 import covidConstants as cc
 
-
+# single person class
 class Person:
     def __init__(self, id, status, susceptibility):
         self.id = id
@@ -50,7 +54,7 @@ class Person:
             if self.daysInfected >= cc.infectionDuration:
                 self.status = 'R'
 
-
+# population class
 class Population:
     def __init__(self, members):
         self.members = members
@@ -89,12 +93,3 @@ class Population:
             if m.getStatus() == 'R':
                 self.removed += 1
         self.total_infected = self.removed+self.infected
-
-
-
-
-
-#number of interactions
-#singleExposureProb
-#incubation???
-#incoming populations (4 parameters and a constraint)
