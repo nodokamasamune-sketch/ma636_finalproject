@@ -15,7 +15,7 @@ day = np.array([
 count = np.array([
 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 10, 20, 61, 64, 70, 135, 174, 218, 285, 355, 454, 542, 621, 634, 691
 ])
-'''
+
 #Generation of samples of paramter sets
 nparams = 2 #no. of parameters
 nsample = 100 #no. of samples
@@ -63,15 +63,7 @@ best_a, best_b = a_sample[ind], b_sample[ind]
 
 print(best_a, best_b)
 
-plt.plot(model(best_a, best_b), label='Model Data')
-plt.scatter(day, count, c='green', label='Diamond Princess Data')
-plt.grid()
-plt.legend()
-plt.xlabel('Time (Days)')
-plt.ylabel('Total COVID-19 Cases')
-plt.title('Real vs. Simulated COVID-19 Outbreak on the Diamond Princess')
-plt.savefig('sim.png')
-plt.show()
+
 #print(len(day), len(count))
 
 #best_a = 0.0009096445488561766
@@ -79,16 +71,10 @@ plt.show()
 #plt.rcParams['font.size'] = 30
 #plt.rcParams['font.family'] = 'serif'
 #plt.rcParams['font.serif'] = ['Times New Roman']
-'''
-best_a = 0.00031
-best_b = 0.0289
 
-print(model(np.arange(35), best_a, best_b)[-6])
-print(model(np.arange(35), best_a, best_b)[-6])
-print(model(np.arange(35), best_a, best_b)[-6])
-print(model(np.arange(35), best_a, best_b)[-6])
-print(model(np.arange(35), best_a, best_b)[-6])
-print(model(np.arange(35), best_a, best_b)[-6])
+#best_a = 0.00031
+#best_b = 0.0289
+
 
 plt.rcParams["figure.figsize"] = (14, 10) # 7 inches wide, 5 inches tall
 plt.plot(model(np.arange(35), best_a, best_b), color='darkblue', linewidth = 6, label='Model')
@@ -99,6 +85,6 @@ plt.ylabel('Total COVID-19 Cases')
 plt.title('Real vs. Simulated COVID-19 Outbreak on the Diamond Princess')
 plt.grid(True)
 plt.legend()
-plt.savefig('sim_2.png', dpi=600)
+#plt.savefig('sim_2.png', dpi=600)
 plt.show()
 
